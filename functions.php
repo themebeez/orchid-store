@@ -312,7 +312,7 @@ function orchid_store_activate_plugin() {
 		wp_send_json( $return_data );
 	}
 
-	if ( isset( $_POST['_ajax_nonce'] ) && ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_ajax_nonce'] ) ), 'updates' ) ) {
+	if ( ! isset( $_POST['_ajax_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_ajax_nonce'] ) ), 'updates' ) ) {
 		$return_data['message'] = esc_html__( 'Invalid security token.', 'orchid-store' );
 		wp_send_json( $return_data );
 	}

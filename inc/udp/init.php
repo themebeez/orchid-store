@@ -102,11 +102,13 @@ if ( $this_agent_is_latest && isset( $all_installed_agents[ basename( $root_dir 
 
 				$content .= '<p>';
 
-				$content .= '<a href="' . esc_url( admin_url( '?udp-agent-allow-access=yes' ) ) . '" class="button button-primary udp-agent-access_tracking-yes" style="margin-right: 10px">' . esc_html__( 'Allow', 'orchid-store' ) . '</a>';
+				$udp_nonce = wp_create_nonce( 'udp_agent_allow_access' );
 
-				$content .= '<a href="' . esc_url( admin_url( '?udp-agent-allow-access=no' ) ) . '" class="button button-secondary udp-agent-access_tracking-yes" style="margin-right: 10px">' . esc_html__( 'Do not show again', 'orchid-store' ) . '</a>';
+				$content .= '<a href="' . esc_url( add_query_arg( array( 'udp-agent-allow-access' => 'yes', '_wpnonce' => $udp_nonce ), admin_url() ) ) . '" class="button button-primary udp-agent-access_tracking-yes" style="margin-right: 10px">' . esc_html__( 'Allow', 'orchid-store' ) . '</a>';
 
-				$content .= '<a href="' . esc_url( admin_url( '?udp-agent-allow-access=later' ) ) . '" class="button button-secondary udp-agent-access_tracking-yes" style="margin-right: 10px">' . esc_html__( 'Later', 'orchid-store' ) . '</a>';
+				$content .= '<a href="' . esc_url( add_query_arg( array( 'udp-agent-allow-access' => 'no', '_wpnonce' => $udp_nonce ), admin_url() ) ) . '" class="button button-secondary udp-agent-access_tracking-yes" style="margin-right: 10px">' . esc_html__( 'Do not show again', 'orchid-store' ) . '</a>';
+
+				$content .= '<a href="' . esc_url( add_query_arg( array( 'udp-agent-allow-access' => 'later', '_wpnonce' => $udp_nonce ), admin_url() ) ) . '" class="button button-secondary udp-agent-access_tracking-yes" style="margin-right: 10px">' . esc_html__( 'Later', 'orchid-store' ) . '</a>';
 
 				$content .= '</p>';
 

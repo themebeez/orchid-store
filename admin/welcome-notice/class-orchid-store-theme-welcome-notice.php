@@ -187,6 +187,15 @@ if ( ! class_exists( 'Orchid_Store_Theme_Welcome_Notice' ) ) {
 		 */
 		public function ajax_install_required_plugins() {
 
+			// Security check: Only users who can install plugins may run this action.
+			if ( ! current_user_can( 'install_plugins' ) ) {
+				wp_send_json_error(
+					array(
+						'message' => esc_html__( 'Insufficient permissions to install plugins.', 'orchid-store' ),
+					)
+				);
+			}
+
 			check_ajax_referer( 'install_required_plugins_nonce', 'nonce' );
 
 			include_once ABSPATH . 'wp-admin/includes/plugin-install.php';

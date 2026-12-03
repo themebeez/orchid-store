@@ -4,9 +4,9 @@ Contributors: themebeez
 Tags: custom-background, custom-menu, custom-logo, featured-images, full-width-template, one-column, two-columns, theme-options, threaded-comments, translation-ready, footer-widgets, blog, left-sidebar, right-sidebar, e-commerce, rtl-language-support
 Requires PHP: 7.4
 Requires at least: 6.4
-Tested up to: 7.0.1
-Version: 1.5.17
-Stable tag: 1.5.17
+Tested up to: 7.1.5
+Version: 1.5.18
+Stable tag: 1.5.18
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -100,11 +100,18 @@ We do have issue tracker at Github https://github.com/themebeez/orchid-store
 
 == Changelog ==
 
+== 1.5.18 - 04 December, 2026 ==
+
+- Fix:   Missing authorization check in ajax_install_required_plugins() AJAX handler.
+- Fix:   Missing nonce verification (CSRF) in UDP agent tracking consent handler.
+- Fix:   Restricted UDP agent tracking consent value to allowed values (yes, no, later).
+- Fix:   Nonce verification bypass in orchid_store_activate_plugin() AJAX handler.
+
 == 1.5.17 - 16 July, 2026 ==
 
 - Updated: WooCommerce template file, cart.php.
 - Fix:     Fatal error in UDP agent.
-- Tested:  WooCommerce upto 10.9.4.
+- Tested:  WooCommerce up to 10.9.4.
 
 == 1.5.16 - 15 February, 2026 ==
 
