@@ -178,10 +178,20 @@ class Udp_Agent {
 			exit;
 		}
 
-		$users_choice = isset( $_GET['udp-agent-allow-access'] ) ? sanitize_text_field( wp_unslash( $_GET['udp-agent-allow-access'] ) ) : ''; //phpcs:ignore
+		// Verify the request originated from the admin notice (CSRF protection).
+		$nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
 
-		if ( empty( $users_choice ) ) {
-			return;
+		if ( ! wp_verify_nonce( $nonce, 'udp_agent_allow_access' ) ) {
+			wp_safe_redirect( admin_url() );
+			exit;
+		}
+
+		$users_choice = isset( $_GET['udp-agent-allow-access'] ) ? sanitize_key( wp_unslash( $_GET['udp-agent-allow-access'] ) ) : '';
+
+		// Only accept known values.
+		if ( ! in_array( $users_choice, array( 'yes', 'no', 'later' ), true ) ) {
+			wp_safe_redirect( admin_url() );
+			exit;
 		}
 
 		// Add data into database.
